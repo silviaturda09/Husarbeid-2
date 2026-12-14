@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <!-- Face pagina potrivită pentru telefon -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Husarbeid - Logg inn</title>
+    <!-- Fontul din design -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@400;600;700&display=swap">
+    <!-- Legătura cu fișierul de stil -->
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="login">
+    <!-- Caseta de login -->
+    <main class="login-card">
+        <h1>Husarbeid</h1>
+        <p class="subtitle">Ukeplanen for familien</p>
+
+        <!-- Formularul cu nume și parolă -->
+        <form id="loginForm">
+            <label for="username">Brukernavn</label>
+            <input type="text" id="username" autocomplete="username" required>
+
+            <label for="password">Passord</label>
+            <input type="password" id="password" autocomplete="current-password" required>
+            <!-- Aici apare mesajul de eroare -->
+            <p id="errorMessage" role="alert"></p>
+
+            <!-- Butonul de logare -->
+            <button type="submit" class="primary">Logg inn</button>
+        </form>
+    </main>
+
+    <!-- Codul JavaScript pentru login -->
+    <script src="/js/login.js"></script>
+</body>
+</html>

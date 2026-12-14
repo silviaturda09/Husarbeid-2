@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <!-- Face pagina potrivită pentru telefon -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Husarbeid</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-view="uke">
+    <!-- Meniul: jos pe telefon, sus pe desktop -->
+    <nav>
+        <strong class="brand">Husarbeid</strong>
+        <a href="#uke">Uke</a>
+        <a href="#statistikk">Statistikk</a>
+        <a href="#historie" class="desktop">Utførte oppgaver</a>
+        <button id="logoutButton">Logg ut</button>
+    </nav>
+
+    <main>
+        <!-- Mesaje, de exemplu „Oppgaven er registrert” -->
+        <p id="message" role="status"></p>
+
+        <!-- Ecranul cu săptămâna -->
+        <section id="uke">
+            <h1 id="welcome">Hei</h1>
+            <div id="week"></div>
+            <h2 id="dayTitle"></h2>
+            <ul id="todayList"></ul>
+            <div class="mobile">
+                <h2 class="line">Registrer oppgave i dag</h2>
+                <ul id="quickList"></ul>
+            </div>
+        </section>
+
+        <!-- Ecranul pentru înregistrarea unei treburi -->
+        <section id="registrer">
+            <h1 class="mobile">Registrer oppgave</h1>
+            <p class="mobile subtitle" id="question"></p>
+            <h2 class="desktop">Registrer oppgave i dag</h2>
+            <form id="recordForm">
+                <p class="mobile label">Velg oppgave</p>
+                <ul id="choreList"></ul>
+                <label for="when">Når?</label>
+                <input type="datetime-local" id="when" required>
+                <button type="submit" class="primary">Registrer</button>
+                <a href="#uke" class="mobile cancel">Avbryt</a>
+            </form>
+        </section>
+
+        <!-- Ecranul cu statistica -->
+        <section id="statistikk">
+            <h1>Statistikk</h1>
+            <div class="cards desktop">
+                <div><b id="totalTasks"></b><span>Oppgaver totalt</span></div>
+                <div><b id="totalPoints"></b><span>Poeng totalt</span></div>
+                <div><b id="topName"></b><span>Flest oppgaver</span></div>
+            </div>
+            <div class="chart">
+                <h3 class="mobile">Denne uken</h3>
+                <h3 class="desktop">Oppgaver per familiemedlem denne uken</h3>
+                <div id="bars"></div>
+            </div>
+            <div class="mobile">
+                <p id="summary"></p>
+                <p><strong id="topLine"></strong></p>
+                <a href="#historie" class="outline">Se utførte oppgaver</a>
+            </div>
+        </section>
+
+        <!-- Ecranul cu toate treburile făcute -->
+        <section id="historie">
+            <a href="#statistikk" class="mobile back">← Tilbake</a>
+            <h1>Utførte oppgaver</h1>
+            <table>
+                <thead><tr><th>Oppgave</th><th>Utført av</th><th>Når</th><th>Poeng</th></tr></thead>
+                <tbody id="historyBody"></tbody>
+            </table>
+        </section>
+    </main>
+
+    <!-- Codul JavaScript al paginii -->
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+/* Culorile principale, schimbi aici și se schimbă peste tot */
+:root { --primary: #7d3c98; --bg: #fbf0fe; --line: #e6c8f5; --selected: #e9d6f7; --grey: #7b7280; }
+/* Lățimile includ și marginile interioare */
+* { box-sizing: border-box; }
+/* Fundalul și fontul întregului site */
+body { margin: 0; background: var(--bg); color: #000; font-family: 'Abhaya Libre', Georgia, serif; font-size: 17px; }
+/* Titlurile */
+h1 { font-size: 26px; margin: 0 0 4px; }
+h2 { font-size: 22px; margin: 20px 0 8px; }
+h3 { font-size: 17px; margin: 8px 0; }
+p { margin: 0 0 10px; }
+/* Liste fără puncte */
+ul { list-style: none; margin: 0; padding: 0; }
+a { color: var(--primary); text-decoration: none; }
+.subtitle { color: #4d4452; }
+/* Etichetele de deasupra câmpurilor */
+label, .label { display: block; font-weight: 700; margin: 0 0 6px; }
+input, button { font: inherit; }
+/* Câmpurile de scris */
+input:not([type=radio]) { width: 100%; padding: 11px 12px; background: #fff; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 14px; }
+button { cursor: pointer; }
+/* Butonul mare mov */
+.primary { width: 100%; padding: 11px; background: var(--primary); color: #fff; border: 0; border-radius: 8px; font-weight: 700; }
+.primary:disabled { opacity: .5; }
+/* Ascunde mesajele goale */
+#message:empty, #errorMessage:empty { display: none; }
+#message { color: var(--primary); font-weight: 700; }
+
+/* Pagina de login */
+.login-card { padding: 28px 16px; max-width: 360px; margin: 0 auto; }
+.login-card form { margin-top: 24px; }
+.login-card .primary { margin-top: 20px; }
+/* Câmpul roșu la parolă greșită */
+input.invalid:not([type=radio]) { border: 2px solid #b3261e; margin-bottom: 4px; }
+#errorMessage { color: #b3261e; font-size: 15px; }
+
+/* Meniul fix jos (telefon) */
+nav { position: fixed; bottom: 0; left: 0; right: 0; display: flex; justify-content: space-around; align-items: center; background: #fff; border: 1px solid #8a3cc9; z-index: 1; }
+nav a, nav button { color: #000; font-weight: 700; font-size: 19px; padding: 12px; background: none; border: 0; }
+/* Pe telefon ascundem elementele de desktop */
+.brand, .desktop { display: none !important; }
+main { max-width: 480px; margin: 0 auto; padding: 24px 12px 80px; }
+/* Toate ecranele sunt ascunse */
+section { display: none; }
+/* și se arată doar cel ales */
+body[data-view=uke] #uke, body[data-view=registrer] #registrer,
+body[data-view=statistikk] #statistikk, body[data-view=historie] #historie { display: block; }
+
+/* Cele 7 zile în 7 coloane */
+#week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; margin-top: 8px; }
+/* Căsuța unei zile */
+.day { display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 66px; padding: 2px 2px 4px; background: #fff; border: 1px solid var(--line); border-radius: 6px; font-size: 14px; }
+.day { min-width: 0; color: #000; font-family: inherit; line-height: normal; }
+/* Chenar mai gros pentru azi */
+.day.today { border: 2px solid #8a3cc9; }
+/* Fundal colorat pentru ziua aleasă */
+.day.selected { background: var(--selected); }
+.day small { color: var(--primary); font-size: 11px; }
+/* Căsuțele cu inițiale */
+.day span { width: 80%; text-align: center; border-radius: 3px; font-weight: 700; line-height: 16px; }
+.day:not(:has(span)):not(.today) { justify-content: center; }
+
+/* Lista zilei */
+#todayList li, h2.line { border-bottom: 1px solid var(--line); padding: 6px 2px; font-size: 20px; }
+#todayList { border-top: 1px solid var(--line); }
+/* Lista rapidă de treburi */
+#quickList a { display: block; color: #000; padding: 3px 0; }
+#quickList strong { display: block; font-size: 20px; line-height: 1; }
+#quickList span, .choice span { color: var(--grey); font-size: 14px; }
+
+/* Lista din formular */
+#choreList li { margin-bottom: 6px; }
+.choice { position: relative; display: flex; justify-content: space-between; align-items: center; margin: 0; padding: 9px 10px; background: #fff; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+.choice input { position: absolute; opacity: 0; left: 50%; }
+/* Treaba selectată */
+.choice:has(input:checked) { background: var(--selected); border-color: #8a3cc9; }
+.choice:has(input:focus-visible) { outline: 2px solid var(--primary); }
+.cancel { display: block; text-align: center; padding: 12px; font-weight: 700; }
+
+/* Barele din statistică */
+.bar-row { margin-bottom: 14px; }
+.bar-row p { display: flex; justify-content: space-between; margin-bottom: 4px; }
+.bar-row span { color: var(--grey); font-size: 14px; }
+.bar { height: 12px; background: #fff; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.bar div { height: 100%; border-radius: 8px; }
+/* Butonul cu chenar */
+.outline { display: block; text-align: center; margin-top: 24px; padding: 9px; background: #fff; border: 1px solid var(--primary); border-radius: 8px; font-weight: 700; }
+.back { display: inline-block; font-weight: 700; margin-bottom: 8px; }
+
+/* Istoricul: pe telefon fiecare rând e un card */
+table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+thead { display: none; }
+tbody tr { display: grid; grid-template-columns: auto auto 1fr auto; grid-template-areas: "title title title points" "who time . points"; column-gap: 4px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; margin-bottom: 6px; }
+td { padding: 0; }
+.title { grid-area: title; font-weight: 700; }
+.who { grid-area: who; }
+.time { grid-area: time; }
+.who, .time { font-size: 13px; color: #4d4452; }
+.time::before { content: "· "; }
+.points { grid-area: points; color: var(--grey); }
+.points::after { content: " poeng"; }
+
+/* De aici: reguli doar pentru ecrane late (desktop) */
+@media (min-width: 800px) {
+    .mobile { display: none !important; }
+    .desktop { display: revert !important; }
+    .brand { display: block !important; margin-right: auto; font-size: 20px; }
+
+    nav { position: static; justify-content: flex-end; gap: 8px; padding: 0 max(24px, calc((100% - 960px) / 2)); border-width: 0 0 1px; border-color: var(--line); }
+    nav a, nav button { font-size: 16px; }
+    body[data-view=uke] nav a[href="#uke"], body[data-view=statistikk] nav a[href="#statistikk"],
+    body[data-view=historie] nav a[href="#historie"] { color: var(--primary); }
+    main { max-width: 1008px; padding: 28px 24px; }
+
+    .login-card { margin-top: 12vh; padding: 28px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+
+    /* Două coloane: săptămâna și înregistrarea */
+    body[data-view=uke] main, body[data-view=registrer] main { display: grid; grid-template-columns: 1.2fr 1fr; gap: 0 28px; align-items: start; }
+    #message { grid-column: 1 / -1; }
+    body[data-view=registrer] #uke, body[data-view=uke] #registrer { display: block; }
+    #registrer { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+    #registrer h2 { margin-top: 0; font-size: 19px; }
+    .day { min-height: 100px; }
+    #todayList { border: 0; }
+    #todayList li { background: #fff; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 8px; padding: 8px 12px; font-size: 17px; }
+
+    /* Cele trei carduri din statistică */
+    .cards.desktop { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 16px 0 24px; }
+    .cards div, .chart { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+    .cards b { display: block; font-size: 30px; }
+    .cards span { color: var(--grey); font-size: 14px; }
+
+    /* Pe desktop istoricul e un tabel normal */
+    table { background: #fff; border: 1px solid var(--line); }
+    thead { display: table-header-group; background: var(--selected); text-align: left; }
+    tbody tr { display: table-row; border-bottom: 1px solid var(--line); }
+    th, td { padding: 10px 16px; }
+    .who, .time, .points { font-size: 17px; color: #000; }
+    .time::before, .points::after { content: none; }
+}
